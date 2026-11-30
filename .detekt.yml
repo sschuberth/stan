@@ -51,6 +51,8 @@ style:
     active: false
   ReturnCount:
     max: 10
+  StringShouldBeRawString:
+    ignoredCharacters: ['\n', '\t']
   ThrowsCount:
     max: 4
   WildcardImport:
