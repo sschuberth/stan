@@ -8,5 +8,5 @@ private val DTSERVER = LocalDateTime.now().format(OfxExporter.DATE_FORMATTER)
 
 class OfxExporterFunTest : AbstractTextExporterFunTest(
     OfxExporter(),
-    { replace(Regex("(<DTSERVER>)\\d+"), "$1$DTSERVER") }
+    { replace(Regex("""(<DTSERVER>)\d+"""), "$1$DTSERVER") }
 )

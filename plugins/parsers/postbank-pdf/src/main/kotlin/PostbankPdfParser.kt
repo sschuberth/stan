@@ -83,17 +83,17 @@ class PostbankPdfParser : Parser() {
     private val pdfDateFormatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmss")
 
     private val statementDatePattern = Regex(
-        "Kontoauszug: (.+) vom (\\d\\d\\.\\d\\d\\.\\d\\d\\d\\d) bis (\\d\\d\\.\\d\\d\\.\\d\\d\\d\\d)"
+        """Kontoauszug: (.+) vom (\d\d\.\d\d\.\d\d\d\d) bis (\d\d\.\d\d\.\d\d\d\d)"""
     )
     private val statementDateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy")
 
     private val bookingTableHeader = Regex("Buchung[ /]Wert Vorgang/Buchungsinformation Soll Haben")
 
-    private val bookingItemPattern = Regex("(\\d\\d\\.\\d\\d\\.)[ /](\\d\\d\\.\\d\\d\\.) (.+) ([+-] ?[\\d.,]+)")
-    private val bookingItemPatternNoSign = Regex("(\\d\\d\\.\\d\\d\\.)[ /](\\d\\d\\.\\d\\d\\.) (.+) ([\\d.,]+)")
-    private val bookingItemPatternNoAmount = Regex("(\\d\\d\\.\\d\\d\\.)[ /](\\d\\d\\.\\d\\d\\.) (.+) ")
+    private val bookingItemPattern = Regex("""(\d\d\.\d\d\.)[ /](\d\d\.\d\d\.) (.+) ([+-] ?[\d.,]+)""")
+    private val bookingItemPatternNoSign = Regex("""(\d\d\.\d\d\.)[ /](\d\d\.\d\d\.) (.+) ([\d.,]+)""")
+    private val bookingItemPatternNoAmount = Regex("""(\d\d\.\d\d\.)[ /](\d\d\.\d\d\.) (.+) """)
 
-    private val bookingSummaryPattern = Regex("(.*) ?(EUR) ((\\+ |- |)[\\d.,]+)")
+    private val bookingSummaryPattern = Regex("""(.*) ?(EUR) ((\+ |- |)[\d.,]+)""")
 
     private val bookingSymbols = DecimalFormatSymbols(Locale.GERMAN)
     private val bookingFormat = DecimalFormat("+ 0,000.#;- 0,000.#", bookingSymbols)

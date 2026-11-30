@@ -191,7 +191,7 @@ class PostbankDbPdfParser : Parser(), Logger {
     }
 }
 
-private const val DATE_PATTERN = "\\d{2}\\.\\d{2}\\.\\d{4}"
+private const val DATE_PATTERN = """\d{2}\.\d{2}\.\d{4}"""
 private val statementDatesRegex = Regex("^Kontoauszug vom (?<from>$DATE_PATTERN) bis (?<to>$DATE_PATTERN)$")
 
 private val dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale.GERMANY)
@@ -199,8 +199,8 @@ private val dateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale.GER
 private val bookingSymbols = DecimalFormatSymbols(Locale.GERMAN)
 private val bookingFormat = DecimalFormat("+ 0,000.#;- 0,000.#", bookingSymbols)
 
-private const val BOOKING_DATE_PATTERN = "\\d{2}\\.\\d{2}\\."
-private const val BOOKING_AMOUNT_PATTERN = "[+-] [\\d.,]+"
+private const val BOOKING_DATE_PATTERN = """\d{2}\.\d{2}\."""
+private const val BOOKING_AMOUNT_PATTERN = """[+-] [\d.,]+"""
 private val bookingStartRegex = Regex(
     "^(?<postDate>$BOOKING_DATE_PATTERN) (?<valueDate>$BOOKING_DATE_PATTERN) " +
         "(?<info>.+) " +
