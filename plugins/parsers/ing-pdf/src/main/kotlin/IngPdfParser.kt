@@ -46,8 +46,8 @@ class IngPdfParser : Logger, Parser() {
     private val statementDateFormatter = DateTimeFormatter.ofPattern("LLLL yyyy", locale)
     private val bookingItemDateFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy", locale)
 
-    private val datePattern = "\\d{2}\\.\\d{2}\\.\\d{4}"
-    private val amountPattern = "(-?\\d+(\\.\\d{3})*)+,\\d{2}"
+    private val datePattern = """\d{2}\.\d{2}\.\d{4}"""
+    private val amountPattern = """(-?\d+(\.\d{3})*)+,\d{2}"""
 
     private val bookingItemStartRegex = Regex("^(?<date>$datePattern) (?<info>.+) (?<amount>$amountPattern)")
     private val bookingItemSecondLineRegex = Regex("^(?<date>$datePattern)( (?<info>.+))?")

@@ -98,6 +98,7 @@ class OfxExporter : Exporter {
 }
 
 private fun tag(name: String, vararg contents: String) =
+    @Suppress("StringShouldBeRawString")
     "<$name>\n${contents.joinToString("\n").prependIndent(OfxExporter.INDENTATION_STRING)}\n</$name>"
 
 private fun data(name: String, value: Any) = "<$name>$value"

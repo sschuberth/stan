@@ -55,13 +55,13 @@ tasks.named<CreateStartScripts>("startScripts") {
         // Append the plugin directory to the Windows classpath.
         val windowsScriptText = windowsScript.readText(Charset.defaultCharset())
         windowsScript.writeText(
-            windowsScriptText.replace(Regex("(set CLASSPATH=%APP_HOME%\\\\lib\\\\.*)"), "$1;%APP_HOME%\\\\plugin\\\\*")
+            windowsScriptText.replace(Regex("""(set CLASSPATH=%APP_HOME%\\lib\\.*)"""), """$1;%APP_HOME%\\plugin\\*""")
         )
 
         // Append the plugin directory to the Unix classpath.
         val unixScriptText = unixScript.readText(Charset.defaultCharset())
         unixScript.writeText(
-            unixScriptText.replace(Regex("(CLASSPATH=\\\$APP_HOME/lib/.*)"), "$1:\\\$APP_HOME/plugin/*")
+            unixScriptText.replace(Regex($$"""(CLASSPATH=\$APP_HOME/lib/.*)"""), $$"""$1:\$APP_HOME/plugin/*""")
         )
     }
 }
