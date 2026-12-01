@@ -19,5 +19,7 @@ repositories {
 
 dependencies {
     implementation(projects.lib)
-    implementation(compose.desktop.currentOs)
+    implementation(libs.composeFoundation)
+    implementation(libs.composeMaterial)
+    implementation(libs.composeUi)
 }

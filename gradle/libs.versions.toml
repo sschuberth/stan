@@ -29,6 +29,9 @@ plugin-sortDependencies = { module = "com.squareup:sort-dependencies-gradle-plug
 
 bouncyCastle = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncyCastle" }
 clikt = { module = "com.github.ajalt.clikt:clikt", version.ref = "clikt" }
+composeFoundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composePlugin" }
+composeMaterial = { module = "org.jetbrains.compose.material:material", version.ref = "composePlugin" }
+composeUi = { module = "org.jetbrains.compose.ui:ui", version.ref = "composePlugin" }
 itextpdf = { module = "com.itextpdf:itextpdf", version.ref = "itextpdf" }
 koinCore = { module = "io.insert-koin:koin-core", version.ref = "koinCore" }
 kotestAssertionsCore = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
