@@ -7,5 +7,12 @@
     ":semanticCommitScopeDisabled",
     ":semanticCommitTypeAll(deps)"
   ],
-  "labels": ["dependencies"]
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "description": "Update the Kotlin Gradle plugins together with the Kotlin libraries, as they share the same version.",
+      "matchPackageNames": ["org.jetbrains.kotlin:**", "org.jetbrains.kotlin.**"],
+      "groupName": "kotlin"
+    }
+  ]
 }
