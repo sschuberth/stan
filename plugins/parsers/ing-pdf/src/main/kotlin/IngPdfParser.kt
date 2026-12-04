@@ -91,7 +91,7 @@ class IngPdfParser : Logger, Parser() {
                         bookings += checkNotNull(state.item)
 
                         // Consume all remaining lines after the second and final new balance to end parsing.
-                        while (it.hasNext()) it.next()
+                        it.forEachRemaining {}
                     } else {
                         state.balanceNew = withoutSuffix(" Euro")?.let {
                             numberFormat.parse(it).toFloat()

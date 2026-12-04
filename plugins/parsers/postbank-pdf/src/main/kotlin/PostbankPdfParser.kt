@@ -357,8 +357,11 @@ class PostbankPdfParser : Parser() {
 
                 if (m != null && m.groupValues[3] == BOOKING_ITEM_CLOSING_HINT_FYRST) {
                     if (it.hasNext()) {
-                        if (!it.next().startsWith(BOOKING_ITEM_CLOSING_BALANCE_FYRST)) it.previous()
+                        if (!it.next().startsWith(BOOKING_ITEM_CLOSING_BALANCE_FYRST)) {
+                            val _ = it.previous()
+                        }
                     }
+
                     return null
                 }
             } else if (state.signLine != null) {

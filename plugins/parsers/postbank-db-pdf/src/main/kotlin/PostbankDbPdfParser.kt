@@ -77,9 +77,8 @@ class PostbankDbPdfParser : Parser(), Logger {
 
                     if (ibanAndBalanceLine != null) {
                         var iban = ""
-                        ibanAndBalanceLine.split(' ').drop(3).takeWhile { part ->
-                            (iban.length < IBAN_LENGTH).also { if (it) iban += part }
-                        }
+                        val parts = ibanAndBalanceLine.split(' ').drop(3).iterator()
+                        while (iban.length < IBAN_LENGTH && parts.hasNext()) iban += parts.next()
                         data.accountId = iban
 
                         val balance = ibanAndBalanceLine.substringAfterLast(BALANCING_CURRENCY_MARKER)
@@ -118,12 +117,12 @@ class PostbankDbPdfParser : Parser(), Logger {
                                 val nextLine = i.next()
 
                                 if (bookingStartRegex.matches(nextLine) || nextLine == BALANCING_START) {
-                                    i.previous()
+                                    val _ = i.previous()
                                     break
                                 }
 
                                 if (nextLine == "Auszug Seite von IBAN") {
-                                    i.next()
+                                    val _ = i.next()
                                     break
                                 }
 
