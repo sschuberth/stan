@@ -2,7 +2,7 @@
 composePlugin = "1.13.0"
 detektPlugin = "2.0.0-alpha.7"
 graalvmPlugin = "1.1.20"
-kotlinPlugin = "2.4.21"
+kotlinPlugin = "2.5.0"
 sortDependenciesPlugin = "0.21.0"
 
 bouncyCastle = "1.87"
